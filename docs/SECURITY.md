@@ -13,9 +13,9 @@ Draft from the Privacy model in `README.md`. Jim owns the "accepted" list; corre
 
 | Where | What | Protection |
 |---|---|---|
-| iPhone | entries and the outbox | complete file protection, excluded from backups, Face ID or passcode lock, app-switcher cover |
+| iPhone | entries, their photos and the outbox | complete file protection, excluded from backups, Face ID or passcode lock, app-switcher cover |
 | Microphone | nothing stored | on-device speech models; audio held in memory until Stop, never written or uploaded |
-| Server database | ciphertext of text, mood and tags; date, source, private flag in the clear | AES-256-GCM, key only in the runtime environment, bound to user and entry id |
+| Server database | ciphertext of text, mood, tags and photos; date, source, private flag in the clear | AES-256-GCM, key only in the runtime environment, bound to user and entry id (a photo to user and photo id) |
 | Weekly review | non-private entries of one week, plus counts | own read-only token; private entries never decrypted |
 
 ## Threats we defend against

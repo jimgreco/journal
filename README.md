@@ -28,14 +28,15 @@ Sunday weekly review unless they are marked private.
 
 | Where | What is stored | Protection |
 |---|---|---|
-| iPhone | entries and an outbox of unsynced changes | complete file protection (unreadable while locked), excluded from backups, Face ID / passcode lock, app-switcher cover |
+| iPhone | entries, their photos and an outbox of unsynced changes | complete file protection (unreadable while locked), excluded from backups, Face ID / passcode lock, app-switcher cover |
 | iPhone | session tokens | Keychain, this device only, while unlocked |
 | Microphone audio | nothing | streamed into Apple's on-device speech model for the live text, and held in memory until Stop so Whisper (WhisperKit, also on the device) can transcribe the take again; never written or uploaded. The Whisper model itself is a one-time download from Hugging Face. |
-| Server database | ciphertext of text, mood and tags; date, source, private flag | AES-256-GCM, key only in the app's runtime env, bound to user and entry id. Backups hold ciphertext only. |
+| Server database | ciphertext of text, mood, tags and photos; date, source, private flag | AES-256-GCM, key only in the app's runtime env, bound to user and entry id (a photo to user and photo id). Backups hold ciphertext only. |
+| Apple Health | the mood of non-private entries, only if "Save mood to Apple Health" is turned on (off by default) | a State of Mind sample per entry; never the text or tags; removed when the entry is deleted or marked private |
 | Weekly review | non-private entries of one week, plus counts | its own token (SHA-256 stored), read-only, private entries counted but never decrypted |
 
-Deleting an entry wipes its ciphertext immediately and keeps only a tombstone
-for sync. Deleting the account removes every row.
+Deleting an entry wipes its ciphertext and its photos immediately and keeps
+only a tombstone for sync. Deleting the account removes every row.
 
 ## Layout
 
