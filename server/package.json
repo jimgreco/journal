@@ -1,6 +1,6 @@
 {
   "name": "journal-server",
-  "version": "0.1.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "description": "Private journal API: encrypted text and transcribed voice entries, read by the weekly review.",
