@@ -270,10 +270,6 @@ export class PostgresStore {
     return { userId: rows[0].user_id };
   }
 
-  async deleteSessionsForUser(userId) {
-    await this.pool.query("DELETE FROM journal_sessions WHERE user_id = $1", [userId]);
-  }
-
   async putEntry(row) {
     const client = await this.pool.connect();
     try {
