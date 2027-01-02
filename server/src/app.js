@@ -110,12 +110,13 @@ async function readPhoto(request) {
 function isDateKey(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  // JavaScript has a year 0000; Postgres does not, and storing it failed.
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value && date.getUTCFullYear() >= 1;
 }
 
 function isTimestamp(value) {
   return typeof value === "string" && value.length <= 40 && !Number.isNaN(Date.parse(value))
-    && /^\d{4}-\d{2}-\d{2}T/.test(value);
+    && /^\d{4}-\d{2}-\d{2}T/.test(value) && new Date(value).getUTCFullYear() >= 1;
 }
 
 export function validateEntry(body, now) {

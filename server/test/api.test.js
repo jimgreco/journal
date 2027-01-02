@@ -219,6 +219,20 @@ for (const [name, makeStore] of stores) {
       assert.equal((await api.call("PUT", "/api/entries/not-a-uuid", { token, body: entry() })).status, 400);
     });
 
+    test("dates the database cannot hold are a 400, not a server error", async () => {
+      const put = (overrides) => api.call("PUT", `/api/entries/${crypto.randomUUID()}`, { token, body: entry(overrides) });
+      // The year 0000 parses in JavaScript; Postgres has no such year.
+      assert.equal((await put({ entryDate: "0000-01-01" })).status, 400);
+      assert.equal((await put({ createdAt: "0000-01-01T00:00:00Z" })).status, 400);
+      assert.equal((await put({ updatedAt: "0000-06-01T00:00:00Z" })).status, 400);
+      assert.equal((await put({ entryDate: "1999-12-31", createdAt: "1999-12-31T23:00:00Z", updatedAt: "1999-12-31T23:00:00Z" })).status, 200);
+      // Weeks whose neighbours fall outside four-digit years (all three are Mondays).
+      for (const week of ["0000-01-03", "0001-01-01", "9999-12-27"]) {
+        const res = await api.call("GET", `/api/weekly-summary?week=${week}`, { token: WEEKLY_TOKEN });
+        assert.equal(res.status, 400, week);
+      }
+    });
+
     test("last write wins and older edits are ignored", async () => {
       const id = crypto.randomUUID();
       await api.call("PUT", `/api/entries/${id}`, { token, body: entry({ text: "v1" }) });
