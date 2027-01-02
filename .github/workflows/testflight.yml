@@ -48,7 +48,7 @@ jobs:
         esac
         [[ "$GOOGLE_CLIENT_ID" != *YOUR_* ]] || exit 1
         [[ "$GOOGLE_REVERSED_CLIENT_ID" == com.googleusercontent.apps.* ]] || exit 1
-    - uses: jimgreco/release-tools/ios/prepare@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
+    - uses: jimgreco/release-tools/ios/prepare@17c094978c588c82c4cf2340d6e5477ea000ee7b
       with:
         policy: .github/scripts/release-policy.json
         xcode-candidates: /Applications/Xcode.app
@@ -59,7 +59,7 @@ jobs:
         dist-cert-password: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
         keychain-password: ${{ secrets.KEYCHAIN_PASSWORD }}
     # No configure-plist step: Journal injects its values through build settings.
-    - uses: jimgreco/release-tools/ios/upload@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
+    - uses: jimgreco/release-tools/ios/upload@17c094978c588c82c4cf2340d6e5477ea000ee7b
       env:
         API_BASE_URL: ${{ secrets.IOS_API_BASE_URL }}
         GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_IOS_CLIENT_ID }}
@@ -73,5 +73,5 @@ jobs:
           API_BASE_URL=@ENV:API_BASE_URL@
           GOOGLE_CLIENT_ID=@ENV:GOOGLE_CLIENT_ID@
           GOOGLE_REVERSED_CLIENT_ID=@ENV:GOOGLE_REVERSED_CLIENT_ID@
-    - uses: jimgreco/release-tools/ios/cleanup@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
+    - uses: jimgreco/release-tools/ios/cleanup@17c094978c588c82c4cf2340d6e5477ea000ee7b
       if: always()
